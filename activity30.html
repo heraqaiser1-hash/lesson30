@@ -1,0 +1,70 @@
+<html>
+    <head>
+        <title>Lucky draw</title>
+    </head>
+    <body>
+        <h1>LUCKY DRAW</h1>
+        <p>Enter your name and guess a number to win!!</p>
+        <input type="text" id="name" placeholder="Your Name" required><br>
+        <p id="msg_name"></p>
+         <input type="text" id="guess" placeholder="Guess a Number (1 to 5)" min="1" max="5" required><br>
+        <p id="msg_guess"></p>
+        <button onclick="checkForm()">Try my LUCK!</button>
+        <p id="result"></p>
+        <p id="timer"></p>
+        <script>
+            var second=0
+            setinterval(function(){
+                second=second+1
+                document.getElementById("timer").textContent="You have been here for"+second+"second!";
+            
+
+            },1000);
+            function checkForm()
+            {  var name=document.getElementById("name").value;
+               var name=document.getElementById("guess").value;
+               var ok=true;
+               if (name==""){
+                document.getElementById("msg_name").textContent="Please enter your Name!";
+                document.getElementById("msg_name").style.color="red";
+                ok=false;
+
+               }
+               else{
+                document.getElementById("msg_name").textContent="Great Name!";
+                document.getElementById("msg_name").style.color="green";
+               }
+                if (guess==""){
+                document.getElementById("msg_guess").textContent="Please enter your guess!";
+                document.getElementById("msg_guess").style.color="red";
+                ok=false;
+
+               }
+               else{
+                document.getElementById("msg_guess").textContent="Great guess!";
+                document.getElementById("msg_guess").style.color="green";
+               }
+               if(ok==true){
+                var lucky=Math.floor(Math.random()*5)+1;
+               }
+               if(guess==lucky){
+                 document.getElementById("result").textContent="You win!";
+                document.getElementById("msg_guess").style.color="green";
+
+                }else{
+                     document.getElementById("msg_guess").textContent="Try Again!";
+                document.getElementById("msg_guess").style.color="navy";
+                }
+               
+
+
+
+               
+
+
+
+            }
+        </script>
+    
+    </body>
+</html>
